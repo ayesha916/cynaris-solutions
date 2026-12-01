@@ -4,55 +4,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>My Semantic HTML5 Website</title>
-    <meta name="description" content="A sample website demonstrating HTML5 semantic elements and accessibility.">
+    <title>CSS Layout - Day 2</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-    <header>
-        <h1>My HTML5 Website</h1>
-        <p>Welcome to my website!</p>
+    <header class="header">
+        <h1>My Learning Hub</h1>
+
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
-    <nav aria-label="Main navigation">
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-
     <main id="home">
-
-        <article aria-labelledby="article-title">
-            <h2 id="article-title">Introduction to HTML5</h2>
-            <p>HTML5 provides semantic elements that make websites
-            more meaningful, accessible and easier to understand.</p>
-        </article>
-
-        <section id="about" aria-labelledby="about-title">
-            <h2 id="about-title">About Us</h2>
-            <p>We are learning modern web development using HTML5.</p>
+        <section class="hero">
+            <h2>Explore Our Courses</h2>
+            <p>Learn new skills and build your future.</p>
         </section>
 
-        <section id="services" aria-labelledby="services-title">
-            <h2 id="services-title">Our Services</h2>
-            <p>We provide web design and development services.</p>
+        <section class="courses" id="courses">
+            <article class="card">
+                <h3>HTML</h3>
+                <p>Learn the structure of web pages using HTML.</p>
+                <a href="#about">Learn More</a>
+            </article>
+
+            <article class="card">
+                <h3>CSS</h3>
+                <p>Design beautiful websites using CSS.</p>
+                <a href="#about">Learn More</a>
+            </article>
+
+            <article class="card">
+                <h3>JavaScript</h3>
+                <p>Make websites interactive with JavaScript.</p>
+                <a href="#about">Learn More</a>
+            </article>
         </section>
-
-        <aside aria-label="Related information">
-            <h2>Did You Know?</h2>
-            <p>Semantic HTML improves accessibility and SEO.</p>
-        </aside>
-
     </main>
 
     <footer id="contact">
-        <p>&copy; 2026 My HTML5 Website. All rights reserved.</p>
-        <p>Contact: example@email.com</p>
+        <p>&copy; 2026 My Learning Hub. All rights reserved.</p>
     </footer>
 
 </body>
