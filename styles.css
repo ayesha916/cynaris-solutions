@@ -179,3 +179,72 @@ footer {
     margin-top: 25px;
     color: #15803d;
 }
+
+/* Week 1 Day 4 - Mobile First Responsive Design */
+
+/* Mobile: 320px and above */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 1rem;
+    font-family: Arial, sans-serif;
+}
+
+.javascript-section {
+    width: 100%;
+    max-width: 75rem;
+    margin: 1rem auto;
+    padding: 1rem;
+}
+
+.javascript-section h1 {
+    font-size: 1.6rem;
+}
+
+#filterSelect {
+    max-width: 100%;
+    padding: 0.7rem;
+    font-size: 1rem;
+}
+
+.course-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100%;
+}
+
+.course-card {
+    width: 100%;
+    padding: 1.2rem;
+    border-radius: 0.6rem;
+}
+
+/* Tablet: 768px and above */
+@media (min-width: 48rem) {
+    .javascript-section {
+        padding: 2rem;
+    }
+
+    .javascript-section h1 {
+        font-size: 2rem;
+    }
+
+    .course-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop: 1200px and above */
+@media (min-width: 75rem) {
+    .javascript-section h1 {
+        font-size: 2.4rem;
+    }
+
+    .course-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
