@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Semantic HTML5 Website</title>
+    <meta name="description" content="A sample website demonstrating HTML5 semantic elements and accessibility.">
+</head>
+
+<body>
+
+    <header>
+        <h1>My HTML5 Website</h1>
+        <p>Welcome to my website!</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main id="home">
+
+        <article aria-labelledby="article-title">
+            <h2 id="article-title">Introduction to HTML5</h2>
+            <p>HTML5 provides semantic elements that make websites
+            more meaningful, accessible and easier to understand.</p>
+        </article>
+
+        <section id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About Us</h2>
+            <p>We are learning modern web development using HTML5.</p>
+        </section>
+
+        <section id="services" aria-labelledby="services-title">
+            <h2 id="services-title">Our Services</h2>
+            <p>We provide web design and development services.</p>
+        </section>
+
+        <aside aria-label="Related information">
+            <h2>Did You Know?</h2>
+            <p>Semantic HTML improves accessibility and SEO.</p>
+        </aside>
+
+    </main>
+
+    <footer id="contact">
+        <p>&copy; 2026 My HTML5 Website. All rights reserved.</p>
+        <p>Contact: example@email.com</p>
+    </footer>
+
+</body>
+</html>
