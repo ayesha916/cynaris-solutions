@@ -1,0 +1,135 @@
+
+/* Week 2 Day 1 - Advanced CSS */
+
+/* Light Theme */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #222222;
+    --card-color: #f1f5f9;
+    --primary-color: #2563eb;
+}
+
+/* Dark Theme */
+body.dark-theme {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --card-color: #1e293b;
+    --primary-color: #60a5fa;
+}
+
+/* Apply Theme Variables */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.theme-card {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    padding: 1.5rem;
+    margin: 1rem;
+    border-radius: 0.75rem;
+}
+
+.theme-button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+/* Animated Loading Spinner */
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #e2e8f0;
+    border-top: 5px solid #2563eb;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 25px auto;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Animated Progress Bar */
+
+.progress-container {
+    width: 80%;
+    height: 15px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px auto;
+}
+
+.progress-bar {
+    width: 0;
+    height: 100%;
+    background-color: #2563eb;
+    border-radius: 10px;
+    animation: progress 4s ease-in-out forwards;
+}
+
+@keyframes progress {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Sticky Navigation */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--card-color);
+    padding: 15px;
+}
+
+/* Navigation Links */
+.site-nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+/* Before and After Pseudo-elements */
+.theme-demo h1::before {
+    content: "✦ ";
+    color: var(--primary-color);
+}
+
+.theme-demo h1::after {
+    content: " ✦";
+    color: var(--primary-color);
+}
+
+/* Card Decoration */
+.theme-card::before {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 4px;
+    background-color: var(--primary-color);
+    margin-bottom: 12px;
+    border-radius: 4px;
+}
