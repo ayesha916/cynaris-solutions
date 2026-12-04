@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Layout - Day 2</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="advanced_styles.css">
+</head>
+<body>
+    <nav class="site-nav">
+    <a href="#theme">Theme Switcher</a>
+    <a href="#animations">CSS Animations</a>
+</nav>
+
+<section class="javascript-section">
+    <h1>JavaScript ES6+ Course Explorer</h1>
+    <p>Explore courses and filter them by category.</p>
+
+    <label for="filterSelect">Choose Category:</label>
+
+    <select id="filterSelect">
+        <option value="All">All Courses</option>
+        <option value="Frontend">Frontend</option>
+        <option value="Backend">Backend</option>
+    </select>
+
+    <div id="courseList" class="course-list"></div>
+
+    <h3 id="totalHours"></h3>
+</section>
+
+<script src="script.js"></script>
+
+    <header class="header">
+        <h1>My Learning Hub</h1>
+
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#courses">Courses</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main id="home">
+        <section class="hero">
+            <h2>Explore Our Courses</h2>
+            <p>Learn new skills and build your future.</p>
+        </section>
+
+        <section class="courses" id="courses">
+            <article class="card">
+                <h3>HTML</h3>
+                <p>Learn the structure of web pages using HTML.</p>
+                <a href="#about">Learn More</a>
+            </article>
+
+            <article class="card">
+                <h3>CSS</h3>
+                <p>Design beautiful websites using CSS.</p>
+                <a href="#about">Learn More</a>
+            </article>
+
+            <article class="card">
+                <h3>JavaScript</h3>
+                <p>Make websites interactive with JavaScript.</p>
+                <a href="#about">Learn More</a>
+            </article>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <p>&copy; 2026 My Learning Hub. All rights reserved.</p>
+    </footer>
+
+<section class="theme-demo" id="theme">
+    <h1>Advanced CSS Theme Switcher</h1>
+
+    <div class="theme-card">
+        <h2>Welcome!</h2>
+        <p>Try switching between light and dark themes.</p>
+
+        <button class="theme-button" id="themeToggle">
+            Switch Theme
+        </button>
+    </div>
+</section>
+
+<section class="animation-demo" id="animations">
+    <h2>CSS Animation Demo</h2>
+
+    <h3>Loading Spinner</h3>
+    <div class="spinner"></div>
+
+    <h3>Progress Bar</h3>
+    <div class="progress-container">
+        <div class="progress-bar"></div>
+    </div>
+</section>
+
+
+<script>
+    const themeButton = document.getElementById("themeToggle");
+
+    themeButton.addEventListener("click", () => {
+        document.body.classList.toggle("dark-theme");
+
+        themeButton.textContent =
+            document.body.classList.contains("dark-theme")
+                ? "Switch to Light Theme"
+                : "Switch to Dark Theme";
+    });
+</script>
+
+
+</body>
+</html>

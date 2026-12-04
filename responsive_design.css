@@ -1,0 +1,187 @@
+
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #222;
+}
+
+/* Navigation - Flexbox */
+.navbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background-color: #172554;
+    color: white;
+}
+
+.logo {
+    font-size: 26px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    list-style: none;
+    margin-top: 12px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: white;
+    color: #2563eb;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Features - CSS Grid */
+.features {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.features h2,
+.testimonials h2 {
+    margin-bottom: 30px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.feature-card {
+    background-color: #eff6ff;
+    padding: 30px 20px;
+    border-radius: 10px;
+}
+
+.feature-card h3 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+/* Testimonials */
+.testimonials {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #f1f5f9;
+}
+
+.testimonial-card {
+    background-color: white;
+    padding: 25px;
+    margin: 15px auto;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: #172554;
+    color: white;
+}
+
+/* 320px - Small Mobile */
+@media (min-width: 320px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+
+/* 768px - Tablet */
+@media (min-width: 768px) {
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .nav-links {
+        margin-top: 0;
+    }
+
+    .hero {
+        padding: 100px 40px;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 1024px - Laptop */
+@media (min-width: 1024px) {
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .features,
+    .testimonials {
+        padding: 70px 50px;
+    }
+}
+
+/* 1440px - Large Desktop */
+@media (min-width: 1440px) {
+    .navbar {
+        padding: 25px 100px;
+    }
+
+    .hero {
+        padding: 130px 100px;
+    }
+
+    .features,
+    .testimonials {
+        padding: 90px 120px;
+    }
+}
