@@ -56,3 +56,36 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Laravel Eloquent Queries
+
+### 1. Where Query
+Used to filter posts based on a condition.
+
+```php
+$posts = Post::where('title', 'My Laravel CRUD Project')->get();
+```
+
+### 2. Order By Query
+Used to sort posts from newest to oldest.
+
+```php
+$posts = Post::orderBy('created_at', 'desc')->get();
+```
+
+### 3. Eager Loading (With)
+Used to retrieve posts along with their related comments.
+
+```php
+$posts = Post::with('comments')->get();
+```
+
+### 4. Factory – Generate 20 Fake Posts
+
+```php
+Post::factory()->count(20)->create();
+```
+
+### Relationships
+- Post has many Comments (`hasMany`).
+- Comment belongs to Post (`belongsTo`).
