@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Post;
+use App\Http\Requests\StorePostRequest;
+use App\Http\Requests\UpdatePostRequest;
+
+class PostController extends Controller
+{
+    // Display all posts with pagination
+    public function index()
+    {
+        $posts = Post::latest()->paginate(5);
+
+        return view('posts.index', compact('posts'));
+    }
+
+    // Show create form
+    public function create()
+    {
+        return view('posts.create');
+    }
+
+    // Save new post
+    public function store(StorePostRequest $request)
+    {
+        $validated = $request->validated();
+
+        $validated['user_id'] = 1;
+
+        Post::create($validated);
+
+        return redirect()->route('posts.index')
+            ->with('success', 'Post created successfully!');
+    }
+
+    // Display one post
+    public function show(Post $post)
+    {
+        return view('posts.show', compact('post'));
+    }
+
+    // Show edit form
+    public function edit(Post $post)
+    {
+        return view('posts.edit', compact('post'));
+    }
+
+    // Update post
+    public function update(UpdatePostRequest $request, Post $post)
+    {
+        $post->update($request->validated());
+
+        return redirect()->route('posts.index')
+            ->with('success', 'Post updated successfully!');
+    }
+
+    // Delete post
+    public function destroy(Post $post)
+    {
+        $post->delete();
+
+        return redirect()->route('posts.index')
+            ->with('success', 'Post deleted successfully!');
+    }
+}
