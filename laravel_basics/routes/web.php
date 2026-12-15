@@ -1,29 +1,30 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Http\Request;
-use App\Http\Controllers\HomeController;
-use App\Http\Controllers\ContactController;
 
-// Home route
-Route::get('/', [HomeController::class, 'index']);
-
-// About route
-Route::get('/about', function () {
-    return 'This is the About page.';
+Route::get('/', function () {
+    return view('welcome');
 });
 
-// Services route
-Route::get('/services', function () {
-    return 'Our Services';
+Route::middleware(['auth'])->group(function () {
+
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->middleware('verified')->name('dashboard');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    Route::get('/my-account', function () {
+        return 'This is a protected account page.';
+    })->name('my-account');
+
+    Route::patch('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
+    Route::delete('/profile', [ProfileController::class, 'destroy'])
+        ->name('profile.destroy');
 });
 
-// Contact GET route
-Route::get('/contact', [ContactController::class, 'index']);
-
-// Contact POST route
-Route::post('/contact', [ContactController::class, 'submit']);
-
-use App\Http\Controllers\PostController;
-
-Route::resource('posts', PostController::class);
+require __DIR__.'/auth.php';
