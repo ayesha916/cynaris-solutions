@@ -8,7 +8,9 @@ Route::get('/', function () {
 });
 
 Route::middleware(['auth'])->group(function () {
-
+Route::get('/api-posts', function () {
+    return view('api-posts');
+})->name('api-posts');
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->middleware('verified')->name('dashboard');
