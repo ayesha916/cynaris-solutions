@@ -139,3 +139,52 @@ CORS is configured in `config/cors.php` to control allowed origins, methods and 
 7. Start Vite:
 
    `npm run dev`
+## Deployment Guide (Hostinger)
+
+### 1. Production Environment
+- Set `APP_ENV=production`.
+- Set `APP_DEBUG=false`.
+- Set `APP_URL` to the actual live website URL.
+- Configure the production database credentials in the server's `.env` file.
+- Keep the `.env` file private. Never commit it to GitHub.
+
+### 2. Install Dependencies
+Run these commands on the hosting server:
+
+```bash
+composer install --no-dev --optimize-autoloader
+```
+
+### 3. Build Frontend Assets
+Build frontend assets before uploading:
+
+```bash
+npm install
+npm run build
+```
+
+### 4. Laravel Optimization
+Run on the hosting server:
+
+```bash
+php artisan optimize
+```
+
+### 5. Storage Permissions
+Ensure the `storage` and `bootstrap/cache` directories are writable by the web server.
+
+### 6. Database Setup
+Configure the production database and run:
+
+```bash
+php artisan migrate --force
+```
+
+### 7. Live Testing
+- Open the production website URL.
+- Test registration and login.
+- Test email verification configuration.
+- Test API login and post operations.
+- Check that pages and frontend assets load correctly.
+
+**Note:** Actual Hostinger deployment requires a configured hosting account, domain, and server access.

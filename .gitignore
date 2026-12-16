@@ -8,7 +8,7 @@ node_modules/
 
 # Build files
 dist/
-build/
+/build/
 
 # Logs
 *.log
@@ -20,3 +20,5 @@ Thumbs.db
 
 # Editor settings
 .vscode/
+/event-ticketing-platform/
+/laravel_basics_day3_backup/
