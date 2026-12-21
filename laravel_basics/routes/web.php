@@ -30,3 +30,7 @@ Route::get('/api-posts', function () {
 });
 
 require __DIR__.'/auth.php';
+Route::get('/test-log', function () {
+    \Illuminate\Support\Facades\Log::info('Week 4 Day 4: Testing Laravel error logging');
+    return 'Log entry created successfully!';
+});
