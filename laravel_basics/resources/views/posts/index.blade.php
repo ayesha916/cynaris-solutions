@@ -1,5 +1,5 @@
 
-@extends('layouts.app')
+@extends('layouts.portfolio')
 
 @section('title', 'All Posts')
 
@@ -34,3 +34,5 @@
     {{ $posts->links() }}
 
 @endsection
+
+

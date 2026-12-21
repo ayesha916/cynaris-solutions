@@ -1,5 +1,5 @@
 
-@extends('layouts.app')
+@extends('layouts.portfolio')
 
 @section('title', 'Edit Post')
 
@@ -35,3 +35,5 @@
     <a href="{{ route('posts.index') }}">Back to Posts</a>
 
 @endsection
+
+

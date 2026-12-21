@@ -1,190 +1,110 @@
+# Laravel Blog & Portfolio CMS
 
-# Laravel REST API Integration
+A full-stack content management system built using Laravel. It allows authenticated users to manage portfolio posts through a web application and REST API.
 
-## Project Overview
-This project demonstrates REST API development using Laravel 13 and Laravel Sanctum.
+## Features
 
-It provides secure API authentication and CRUD operations for managing posts.
+- User registration, login and authentication.
+- Secure API authentication using Laravel Sanctum.
+- Create, read, update and delete portfolio posts.
+- REST API endpoints for post management.
+- Database relationships between users, posts and comments.
+- Form validation and protected routes.
+- Responsive frontend using Laravel Blade and Tailwind CSS.
+- Laravel Debugbar for development debugging.
+- Automated feature testing.
 
-## Technologies Used
-- PHP 8.4
+## Technology Stack
+
+- PHP
 - Laravel 13
+- MySQL
 - Laravel Sanctum
-- MySQL / SQLite
-- JavaScript Fetch API
-- HTML and CSS
+- Blade
+- Tailwind CSS
+- Vite
+- PHPUnit
 
-## Authentication
+## Database Relationships
 
-The API uses Laravel Sanctum Bearer Token authentication.
+- A User can have multiple Posts.
+- A Post belongs to a User.
+- A Post can have multiple Comments.
+- A Comment belongs to a Post.
 
-### Login
-
-- Method: POST
-- URL: `/api/login`
-- Authentication: Not required
-
-Request Body:
-```json
-{
-    "email": "user@example.com",
-    "password": "your_password"
-}
-```
-
-Response: 200 OK
-
-Returns an authentication token.
-
-Use this token in the Authorization header for protected endpoints:
-
-`Authorization: Bearer YOUR_TOKEN`
-
-## API Endpoints
+## REST API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | /api/login | Login and generate token |
-| POST | /api/logout | Logout |
-| GET | /api/posts | Get all posts |
-| POST | /api/posts | Create a post |
-| GET | /api/posts/{id} | Get a single post |
-| PUT | /api/posts/{id} | Update a post |
-| DELETE | /api/posts/{id} | Delete a post |
+| POST | `/api/login` | User login |
+| POST | `/api/logout` | User logout |
+| GET | `/api/posts` | List posts |
+| POST | `/api/posts` | Create a post |
+| GET | `/api/posts/{post}` | View a post |
+| PUT | `/api/posts/{post}` | Update a post |
+| DELETE | `/api/posts/{post}` | Delete a post |
 
-All endpoints except login require Bearer Token authentication.
+Post endpoints require Sanctum authentication.
 
-## Create Post
-
-Method: POST
-
-URL: `/api/posts`
-
-Request Body:
-```json
-{
-    "title": "My First Post",
-    "description": "Testing Laravel REST API"
-}
-```
-
-Response: 201 Created
-
-## Update Post
-
-Method: PUT
-
-URL: `/api/posts/{id}`
-
-Request Body:
-```json
-{
-    "title": "Updated Post",
-    "description": "Updated description"
-}
-```
-
-Response: 200 OK
-
-## Delete Post
-
-Method: DELETE
-
-URL: `/api/posts/{id}`
-
-Response: 200 OK
-
-## HTTP Status Codes
-
-- 200 – Successful request
-- 201 – Resource created
-- 401 – Unauthorized
-- 404 – Resource not found
-- 422 – Validation error
-
-## Frontend Integration
-
-The frontend uses JavaScript Fetch API to communicate with the Laravel REST API.
-
-Features:
-- API login
-- Token storage using localStorage
-- Display all posts
-- Create new posts
-
-## CORS Configuration
-
-CORS is configured in `config/cors.php` to control allowed origins, methods and headers.
-
-## Installation
+## Installation and Setup
 
 1. Clone the repository.
-2. Install dependencies:
+2. Open the Laravel project folder.
+3. Install PHP dependencies:
 
    `composer install`
 
-3. Configure the `.env` file.
-4. Generate application key:
+4. Create the environment file:
+
+   `copy .env.example .env`
+
+5. Generate the application key:
 
    `php artisan key:generate`
 
-5. Run migrations:
+6. Configure your database details in `.env`.
+7. Run migrations:
 
    `php artisan migrate`
 
-6. Start Laravel:
+8. Install frontend dependencies:
 
-   `php artisan serve`
+   `npm install`
 
-7. Start Vite:
+9. Start the frontend development build:
 
    `npm run dev`
-## Deployment Guide (Hostinger)
 
-### 1. Production Environment
-- Set `APP_ENV=production`.
-- Set `APP_DEBUG=false`.
-- Set `APP_URL` to the actual live website URL.
-- Configure the production database credentials in the server's `.env` file.
-- Keep the `.env` file private. Never commit it to GitHub.
+10. Start Laravel:
 
-### 2. Install Dependencies
-Run these commands on the hosting server:
+    `php artisan serve`
 
-```bash
-composer install --no-dev --optimize-autoloader
-```
+11. Open `http://127.0.0.1:8000`.
 
-### 3. Build Frontend Assets
-Build frontend assets before uploading:
+## Testing
 
-```bash
-npm install
-npm run build
-```
+Run the automated test suite:
 
-### 4. Laravel Optimization
-Run on the hosting server:
+`php artisan test`
 
-```bash
-php artisan optimize
-```
+Latest verified result: **30 tests passed (75 assertions).**
 
-### 5. Storage Permissions
-Ensure the `storage` and `bootstrap/cache` directories are writable by the web server.
+Five dedicated Post API feature tests cover creating, deleting, listing, viewing and updating posts.
 
-### 6. Database Setup
-Configure the production database and run:
+## Screenshots
 
-```bash
-php artisan migrate --force
-```
+Project screenshots are available in the `screenshots` folder. Add screenshots of the login, dashboard and post management pages here.
 
-### 7. Live Testing
-- Open the production website URL.
-- Test registration and login.
-- Test email verification configuration.
-- Test API login and post operations.
-- Check that pages and frontend assets load correctly.
+## Live Demo
 
-**Note:** Actual Hostinger deployment requires a configured hosting account, domain, and server access.
+Deployment is pending. A live demo URL will be added after successful deployment.
+
+## Project Purpose
+
+This project was developed as a full-stack development capstone to practise Laravel authentication, REST API development, database relationships, CRUD operations, responsive frontend development and automated testing.
+
+## Author
+
+Ayesha Siddika
+
+GitHub: https://github.com/ayesha916/cynaris-solutions

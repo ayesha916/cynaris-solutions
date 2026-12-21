@@ -27,7 +27,7 @@ class PostController extends Controller
     {
         $validated = $request->validated();
 
-        $validated['user_id'] = 1;
+       $validated['user_id'] = auth()->id();
 
         Post::create($validated);
 
